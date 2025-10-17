@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 
+    METADATOS Y CONFIGURACIÓN INICIAL
+    - charset UTF-8: permite usar caracteres especiales y acentos
+    - viewport: hace que la página sea responsive en dispositivos móviles
+    - Bootstrap 5.3.2: framework CSS para diseño responsive
+    - Bootstrap Icons: iconos vectoriales
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anagha - Creative Agency</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 
+        ESTILOS PERSONALIZADOS
+        Estos estilos complementan Bootstrap donde no hay clases disponibles
+        */
+        
+        :root {
+            --primary-green: #1a4d4d;
+            --dark-bg: #1a1a2e;
+            --pink-accent: #ff1654;
+        }
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* NAVBAR: Menú de navegación fijo en la parte superior */
+        .navbar {
+            background-color: var(--primary-green) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        /* HERO SECTION: Sección principal con fondo verde */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #2d6a6a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--pink-accent);
+            border: none;
+            padding: 0.875rem 2.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #d91347;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 22, 84, 0.3);
+        }
+        
+        /* IMAGE CARDS: Tarjetas con imágenes coloridas */
+        .image-card {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--pink-accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        /* SECTION TITLES: Títulos de secciones */
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: #666;
+            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            margin-bottom: 3rem;
+        }
+        
+        /* SERVICES SECTION: Sección de servicios con fondo oscuro */
+        .services-section {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--pink-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        /* TEAM SECTION: Sección del equipo */
+        .team-card {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+        }
+        
+        .team-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* TESTIMONIAL SECTION: Sección de testimonios */
+        .testimonial-section {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .testimonial-text {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--pink-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        /* PORTFOLIO SECTION: Galería de trabajos */
+        .portfolio-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* MILESTONES SECTION: Sección de estadísticas */
+        .milestones-section {
+            background: linear-gradient(135deg, #2d1b1b 0%, #4a2c2c 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .milestone-card {
+            text-align: center;
+        }
+        
+        .milestone-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 22, 84, 0.2);
+            border: 2px solid var(--pink-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--pink-accent);
+        }
+        
+        .milestone-number {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        
+        .milestone-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* CONTACT SECTION: Sección de contacto con mapa */
+        .contact-section {
+            padding: 5rem 0;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .contact-form {
+            background-color: #f8f9fa;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* FOOTER: Pie de página */
+        .footer {
+            background-color: #0a0a0a;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--pink-accent);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--pink-accent);
+        }
+        
+        /* RESPONSIVE: Ajustes para diferentes tamaños de pantalla */
+        @media (max-width: 575px) {
+            .hero-section {
+                min-height: 80vh;
+                padding: 2rem 0;
+            }
+            
+            .image-card, .team-card {
+                height: 200px;
+                margin-bottom: 1rem;
+            }
+            
+            .portfolio-item {
+                height: 200px;
+                margin-bottom: 1rem;
+            }
+            
+            .service-card {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (min-width: 576px) and (max-width: 991px) {
+            .image-card, .team-card {
+                height: 250px;
+            }
+            
+            .portfolio-item {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- 
+    NAVBAR: Menú de navegación fijo
+    - navbar-expand-lg: se expande en pantallas grandes
+    - fixed-top: permanece fijo en la parte superior al hacer scroll
+    - Componente Bootstrap: Navbar
+    -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">anagha.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 
+    HERO SECTION: Sección principal de bienvenida
+    - Usa flexbox para centrar el contenido verticalmente
+    - Incluye título, subtítulo y botón de llamada a la acción
+    -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">The creative agency for you.</h1>
+                    <p class="hero-subtitle">We help brands stand out through aweful, elegant visual design. Our design mainly philosophy.</p>
+                    <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#contactModal">
+                        Contact Us
+                    </button>
+                </div>
+                <div class="col-lg-6 text-center d-none d-lg-block">
+                    <!-- Placeholder para imagen de botella con frutas -->
+                    <img src="/placeholder.svg?height=500&width=400" alt="Creative Design" class="img-fluid" style="max-height: 500px;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    ABOUT SECTION: Sección "Quiénes somos"
+    - Grid de Bootstrap con 3 columnas en desktop
+    - Tarjetas con imágenes y badges
+    - Componente Bootstrap: Cards
+    -->
+    <section id="about" class="py-5">
+        <div class="container py-5">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="image-card" style="background-color: #4dd4d4;">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Branding">
+                        <span class="card-badge"><i class="bi bi-circle-fill me-2"></i>Branding</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="image-card" style="background-color: #f4a261;">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Product">
+                        <span class="card-badge"><i class="bi bi-circle-fill me-2"></i>Product</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="image-card" style="background-color: #4dd4d4;">
+                        <img src="/placeholder.svg?height=250&width=400" alt="Design">
+                        <span class="card-badge"><i class="bi bi-circle-fill me-2"></i>Design</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Who we really are.</h2>
+                    <button class="btn btn-dark rounded-pill px-4">More About Us</button>
+                </div>
+                <div class="col-lg-6">
+                    <p class="mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                    <p class="mb-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p class="mb-4">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.</p>
+                    <div class="mb-3">
+                        <img src="/placeholder.svg?height=60&width=200" alt="Signature" style="max-height: 60px;">
+                    </div>
+                    <p class="fw-bold mb-0">Jonathan Doe</p>
+                    <p class="text-muted">Creative Director</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    SERVICES SECTION: Sección de servicios
+    - Fondo oscuro con tarjetas de servicios
+    - Grid responsive de 4 columnas en desktop
+    - Iconos circulares con efecto hover
+    -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Services.</h2>
+                <p class="section-subtitle text-white-50">What we can do for you</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4 class="mb-3">Web Design</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h4 class="mb-3">Development</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-brush"></i>
+                        </div>
+                        <h4 class="mb-3">UI/UX Design</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-megaphone"></i>
+                        </div>
+                        <h4 class="mb-3">Branding</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h4 class="mb-3">SEO</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-camera-video"></i>
+                        </div>
+                        <h4 class="mb-3">Video</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-camera"></i>
+                        </div>
+                        <h4 class="mb-3">Photography</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h4 class="mb-3">Mobile App</h4>
+                        <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    TEAM SECTION: Sección del equipo
+    - Similar a la sección About pero con imágenes de personas
+    - Grid de 3 columnas
+    -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card" style="background-color: #f4a261;">
+                        <img src="/placeholder.svg?height=400&width=400" alt="Team Member">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card" style="background-color: #e76f9f;">
+                        <img src="/placeholder.svg?height=400&width=400" alt="Team Member">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card" style="background-color: #ff9999;">
+                        <img src="/placeholder.svg?height=400&width=400" alt="Team Member">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title">We're the super team.</h2>
+                    <button class="btn btn-dark rounded-pill px-4">More About Us</button>
+                </div>
+                <div class="col-lg-6">
+                    <p class="mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <p class="mb-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    TESTIMONIAL SECTION: Sección de testimonios
+    - Fondo oscuro con texto centrado
+    - Incluye avatar del autor
+    - Componente Bootstrap: Carousel (para múltiples testimonios)
+    -->
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Testimonial.</h2>
+                <p class="section-subtitle text-white-50">What our clients say</p>
+            </div>
+            
+            <!-- Carousel de testimonios -->
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <p class="testimonial-text text-center">
+                                    "Curabitur blandit tempus porttitor. Nullam quis risus eget urna mollis ornare vel eu leo. Donec sed odio dui. Etiam porta sem malesuada magna mollis euismod. Nullam id dolor id nibh ultricies vehicula ut id elit."
+                                </p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 fw-bold">John Smith</p>
+                                        <p class="mb-0 small text-white-50">CEO, Company Name</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <p class="testimonial-text text-center">
+                                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris."
+                                </p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <div>
+                                        <p class="mb-0 fw-bold">Jane Doe</p>
+                                        <p class="mb-0 small text-white-50">Marketing Director</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    PORTFOLIO SECTION: Galería de trabajos
+    - Grid de 6 imágenes (2 filas x 3 columnas)
+    - Efecto hover con zoom
+    -->
+    <section id="portfolio" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our works.</h2>
+                <button class="btn btn-dark rounded-pill px-4">View All Works</button>
+            </div>
+            
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #ffb3d9;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #fff4b3;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #d4d4ff;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #ffe4cc;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #ffd4cc;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="portfolio-item" style="background-color: #4dd4d4;">
+                        <img src="/placeholder.svg?height=300&width=400" alt="Portfolio Item">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <p class="mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </div>
+                <div class="col-lg-6">
+                    <p class="mb-3">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    MILESTONES SECTION: Sección de estadísticas/logros
+    - Fondo oscuro con números grandes
+    - Grid de 4 columnas con iconos circulares
+    -->
+    <section class="milestones-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Milestones.</h2>
+                <p class="section-subtitle text-white-50">What we have achieved</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="milestone-card">
+                        <div class="milestone-icon">
+                            <i class="bi bi-trophy"></i>
+                        </div>
+                        <div class="milestone-number">513</div>
+                        <div class="milestone-label">Projects Completed</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="milestone-card">
+                        <div class="milestone-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="milestone-number">233</div>
+                        <div class="milestone-label">Happy Clients</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="milestone-card">
+                        <div class="milestone-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="milestone-number">124</div>
+                        <div class="milestone-label">Awards Won</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="milestone-card">
+                        <div class="milestone-icon">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <div class="milestone-number">313</div>
+                        <div class="milestone-label">Cups of Coffee</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    CONTACT SECTION: Sección de contacto con mapa
+    - Mapa de Google Maps embebido (iframe)
+    - Formulario de contacto con validación
+    - Componente Bootstrap: Form validation
+    -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <!-- Mapa interactivo de Google Maps -->
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316e2a7c31%3A0xd0b8c6b5e5c5e5c5!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2ses!4v1234567890123!5m2!1sen!2ses" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="section-title">Let's meet & talk now.</h2>
+                    <p class="section-subtitle">We'd love to hear from you</p>
+                    
+                    <!-- Formulario con validación de Bootstrap -->
+                    <form class="contact-form needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="name" required>
+                            <div class="invalid-feedback">
+                                Please enter your name.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="email" required>
+                            <div class="invalid-feedback">
+                                Please enter a valid email address.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" class="form-control" id="subject" required>
+                            <div class="invalid-feedback">
+                                Please enter a subject.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" rows="4" required></textarea>
+                            <div class="invalid-feedback">
+                                Please enter your message.
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-primary-custom">Get Started</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 
+    FOOTER: Pie de página
+    - Tres columnas con información de contacto
+    - Enlaces a redes sociales
+    - Copyright
+    -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-title">anagha.</h3>
+                    <p class="text-white-50">We are a creative agency specializing in web design, branding, and digital marketing.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" data-bs-toggle="tooltip" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" data-bs-toggle="tooltip" title="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" data-bs-toggle="tooltip" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" data-bs-toggle="tooltip" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About Us</a>
+                    <a href="#services" class="footer-link">Services</a>
+                    <a href="#portfolio" class="footer-link">Portfolio</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <p class="text-white-50 mb-2">
+                        <i class="bi bi-geo-alt me-2"></i>
+                        123 Street Name, City, Country
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="bi bi-telephone me-2"></i>
+                        +1 234 567 890
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="bi bi-envelope me-2"></i>
+                        info@anagha.com
+                    </p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-white-50 py-3">
+                <p class="mb-0">&copy; 2025 Anagha. All rights reserved. | Designed by Your Name</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 
+    MODAL: Ventana emergente para contacto rápido
+    - Se activa al hacer clic en el botón "Contact Us" del hero
+    - Componente Bootstrap: Modal
+    -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quick Contact</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="modalName" class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="modalName" required>
+                            <div class="invalid-feedback">Please enter your name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modalEmail" class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="modalEmail" required>
+                            <div class="invalid-feedback">Please enter a valid email.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modalMessage" class="form-label">Message *</label>
+                            <textarea class="form-control" id="modalMessage" rows="3" required></textarea>
+                            <div class="invalid-feedback">Please enter your message.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 
+    SCRIPTS DE BOOTSTRAP
+    - Popper.js: necesario para tooltips y popovers
+    - Bootstrap JS: funcionalidad de componentes interactivos
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        // 
+        // VALIDACIÓN DE FORMULARIOS
+        // Activa la validación de Bootstrap en todos los formularios
+        // 
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    } else {
+                        event.preventDefault()
+                        alert('Form submitted successfully!')
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+        
+        // 
+        // SMOOTH SCROLL
+        // Hace que los enlaces del menú naveguen suavemente a las secciones
+        // 
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault()
+                const target = document.querySelector(this.getAttribute('href'))
+                if (target) {
+                    const offsetTop = target.offsetTop - 70 // Ajuste por navbar fijo
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    })
+                }
+            })
+        })
+        
+        // 
+        // TOOLTIPS
+        // Inicializa todos los tooltips de Bootstrap
+        // Componente Bootstrap: Tooltips
+        // 
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+        
+        // 
+        // NAVBAR ACTIVO
+        // Resalta el enlace del menú correspondiente a la sección visible
+        // 
+        window.addEventListener('scroll', function() {
+            let current = ''
+            const sections = document.querySelectorAll('section')
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop
+                const sectionHeight = section.clientHeight
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id')
+                }
+            })
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active')
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active')
+                }
+            })
+        })
+    </script>
+</body>
+</html>
